@@ -1,79 +1,79 @@
-const express = require("express");
-const app = express();
+const express=require("express");
+const app=express();
 
 app.use(express.json());
 
-const PORT = process.env.PORT || 3000;
+const PORT=process.env.PORT || 3000;
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+app.listen(PORT,()=>{
+  console.log(`server running on port ${PORT}`);
 });
 
 
-const FULL_NAME = "ByteeniSaiRavidra"; 
-const DOB = "1812004";       
-const EMAIL = "sairavindra.b2022@vitstudent.ac.in"; 
-const ROLL = "22BCE3474";        
+const FULL_NAME="ByteeniSaiRavidra"; 
+const DOB="18122004";       
+const EMAIL="sairavindra.b2022@vitstudent.ac.in"; 
+const ROLL="22BCE3474";        
 
 
-function alternatingCaps(str) {
-  let result = "";
-  let upper = true;
-  for (let ch of str) {
-    if (/[a-zA-Z]/.test(ch)) {
-      result += upper ? ch.toUpperCase() : ch.toLowerCase();
-      upper = !upper;
+function alternatingCaps(str){
+  let result="";
+  let upper=true;
+  for (let ch of str){
+    if (/[a-zA-Z]/.test(ch)){
+      result+=upper ? ch.toUpperCase():ch.toLowerCase();
+      upper=!upper;
     }
   }
   return result;
 }
 
-app.post("/bfhl", (req, res) => {
+app.post("/bfhl",(req,res)=>{
   try {
     const data = req.body.data || [];
-    let odd_numbers = [];
-    let even_numbers = [];
-    let alphabets = [];
-    let special_characters = [];
-    let sum = 0;
+    let odd_numbers=[];
+    let even_numbers=[];
+    let alphabets=[];
+    let special_characters=[];
+    let sum=0;
 
-    for (let item of data) {
-      if (/^-?\d+$/.test(item)) { 
-        let num = parseInt(item);
-        if (num % 2 === 0) {
+    for (let item of data){
+      if (/^-?\d+$/.test(item)){ 
+        let num=parseInt(item);
+        if (num%2=== 0){
           even_numbers.push(item);
-        } else {
+        }else{
           odd_numbers.push(item);
         }
         sum += num;
-      } else if (/^[a-zA-Z]+$/.test(item)) { 
+      } else if(/^[a-zA-Z]+$/.test(item)){ 
         alphabets.push(item.toUpperCase());
-      } else { 
+      } else{ 
         special_characters.push(item);
       }
     }
 
-    let concat_string = alternatingCaps(alphabets.join("").split("").reverse().join(""));
+    let concat_string=alternatingCaps(alphabets.join("").split("").reverse().join(""));
 
     res.status(200).json({
-      is_success: true,
+      is_success:true,
       user_id: `${FULL_NAME}_${DOB}`,
       email: EMAIL,
-      roll_number: ROLL,
+      roll_number:ROLL,
       odd_numbers,
       even_numbers,
       alphabets,
       special_characters,
-      sum: sum.toString(),
+      sum:sum.toString(),
       concat_string,
     });
-  } catch (err) {
-    res.status(500).json({ is_success: false, message: err.message });
+  } catch(err) {
+    res.status(500).json({is_success:false,message:err.message});
   }
 });
 
 
-app.get("/", (req, res) => {
-  res.send("BFHL API is running!");
+app.get("/",(req,res)=>{
+  res.send("bhfl Api is running!");
 });
 
