@@ -3,7 +3,13 @@ const app = express();
 
 app.use(express.json());
 
-// Your details
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
+
+
 const FULL_NAME = "ByteeniSaiRavidra"; 
 const DOB = "1812004";       
 const EMAIL = "sairavindra.b2022@vitstudent.ac.in"; 
@@ -42,12 +48,11 @@ app.post("/bfhl", (req, res) => {
         sum += num;
       } else if (/^[a-zA-Z]+$/.test(item)) { 
         alphabets.push(item.toUpperCase());
-      } else { // special character
+      } else { 
         special_characters.push(item);
       }
     }
 
-    // concat string: reverse alphabets joined, alternating caps
     let concat_string = alternatingCaps(alphabets.join("").split("").reverse().join(""));
 
     res.status(200).json({
@@ -67,12 +72,8 @@ app.post("/bfhl", (req, res) => {
   }
 });
 
-app.listen(3000, () => {
-  console.log("Server running on http://localhost:3000");
-});
 
 app.get("/", (req, res) => {
   res.send("BFHL API is running!");
 });
 
-module.exports = app;
